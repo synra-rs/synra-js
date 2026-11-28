@@ -19,9 +19,10 @@
   },
   "scripts": {
     "clean:dist": "pnpm -r --no-sort exec rm -rf dist",
-    "build": "pnpm run clean:dist && tsc -b",
+    "build": "pnpm run clean:dist && pnpm run build:packages",
+    "build:packages": "pnpm --filter @synra/testkit --filter @synra/theme run build:runtime && tsc -b",
     "test": "pnpm -r --no-sort run test && pnpm run test:scripts",
-    "check": "tsc -b && pnpm run types:consumer && pnpm run shapes && pnpm run docs:types",
+    "check": "pnpm run build:packages && pnpm run types:consumer && pnpm run shapes && pnpm run docs:types",
     "docs:types": "esno scripts/check-doc-snippets.ts",
     "types:consumer": "esno scripts/link-dist.ts && tsc -p packages/client/type-tests/tsconfig.json",
     "shapes": "esno scripts/check-shapes.ts",
@@ -40,6 +41,7 @@
     "eslint": "^10.15.0",
     "esno": "^4.8.0",
     "jiti": "^2.7.0",
+    "obuild": "^0.4.45",
     "typescript": "6.0.3",
     "vitest": "^5.1.2"
   }

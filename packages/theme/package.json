@@ -52,7 +52,8 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsc -b",
+    "build": "pnpm run build:runtime && tsc -b",
+    "build:runtime": "obuild",
     "test": "vitest run"
   },
   "peerDependencies": {

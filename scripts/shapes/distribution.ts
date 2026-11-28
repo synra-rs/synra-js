@@ -17,7 +17,7 @@ export function checkDistribution(context: ShapeContext): void {
 
     for (const name of publishable) {
       const directory = join(jsRoot, 'packages', name)
-      // 没有构建产物时跳过（并在下面说明）：`check` 会先跑 `tsc -b`，所以正常路径下 dist 都在。
+      // 独立运行形状检查时允许跳过。完整的 `check` 会先构建所有包。
       if (!existsSync(join(directory, 'dist'))) {
         continue
       }

@@ -3,6 +3,7 @@
   "compilerOptions": {
     "tsBuildInfoFile": "dist/.tsbuildinfo",
     "rootDir": "src",
+    "emitDeclarationOnly": true,
     "outDir": "dist"
   },
   "references": [{ "path": "../protocol" }, { "path": "../client" }],

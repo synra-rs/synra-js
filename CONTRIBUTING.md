@@ -13,8 +13,9 @@ pnpm check
 pnpm lint
 ```
 
-`check` 包含编译、真实声明消费方、形状检查与文档示例检查。
-三个类型包只输出声明；testkit 和 theme 包含运行时代码，使用各自的 TypeScript 构建配置。
+`check` 包含打包、类型检查、真实声明消费方、形状检查与文档示例检查。
+obuild 将 testkit 和 theme 的运行时代码打进 `dist/`。随后 TypeScript 按项目引用检查并为五个包生成声明。
+client、protocol 和 synra 只发布类型声明。
 
 ## 契约来源
 
