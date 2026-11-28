@@ -20,11 +20,12 @@ import { evaluateProduct, kernelCandidates, rustConvention, rustErrorCodes, tsEr
 describe('kernelCandidates', () => {
   // 期望值用 `join` 拼，因为这个函数返回的就是平台自己的分隔符：在 Windows 上写死 `/a/b`
   // 会让这三条测试只在 CI 上通过、在开发机上失败——而那种测试的下一步是被跳过。
-  it('prefers the named root, then beside the repository, then inside it', () => {
+  it('prefers the named root, then sibling checkouts, then the CI checkout', () => {
     const root = join('/work', 'synra-js')
     expect(kernelCandidates(root, '/core')).toEqual([
       '/core',
       join('/work', 'synra-core'),
+      join('/work', 'synra-rust-core'),
       join(root, 'synra-core'),
     ])
   })

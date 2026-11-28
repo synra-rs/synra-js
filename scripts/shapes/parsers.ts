@@ -6,6 +6,7 @@ export function kernelCandidates(root: string, coreRoot: string | undefined): st
   return [
     coreRoot,
     join(root, '..', KERNEL_DIRECTORY),
+    join(root, '..', 'synra-rust-core'),
     join(root, KERNEL_DIRECTORY),
   ].filter(
     (candidate): candidate is string => candidate !== undefined && candidate !== '',

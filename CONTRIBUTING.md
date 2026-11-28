@@ -3,7 +3,7 @@
 ## 环境与构建
 
 使用 `package.json` 中指定的 pnpm，Node 版本满足 `engines`。
-与 Rust 契约对照时，将内核检出到同级 `synra-core/`。
+与 Rust 契约对照时，将内核检出到同级 `synra-core/` 或 `synra-rust-core/`。其他路径可通过 `SYNRA_CORE_ROOT` 指定。
 
 ```sh
 pnpm install --frozen-lockfile
