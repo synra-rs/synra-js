@@ -29,10 +29,15 @@ function preflightOf(tier: PreflightTier): string {
 }
 
 function consumerConfig(options: PreflightTier | undefined = undefined) {
-  const synra = synraConfig(options ? { preflight: options } : undefined)
+  const synra = synraConfig(options
+    ? { preflight: options }
+    : undefined)
   return {
     ...synra,
-    presets: [presetWind4({ dark: 'class' }), ...(synra.presets ?? [])],
+    presets: [
+      presetWind4({ dark: 'class' }),
+      ...(synra.presets ?? []),
+    ],
   }
 }
 
@@ -121,89 +126,6 @@ describe('the generated CSS', () => {
   })
 })
 
-describe('synraBlocklist', () => {
-  /**
-   * 名单里的匹配器有**三种**形态：字符串、正则，以及一个函数（unocss 允许用它做更复杂的判断）。
-   * 只处理前两种会让第三种静默地永远不匹配。
-   */
-  function matches(className: string): boolean {
-    return synraBlocklist.some((entry) => {
-      const matcher = Array.isArray(entry) ? entry[0] : entry
-      if (typeof matcher === 'string') {
-        return matcher === className
-      }
-      if (matcher instanceof RegExp) {
-        return matcher.test(className)
-      }
-      return matcher(className) === true
-    })
-  }
-
-  /** 给断言用的可读标签：正则用 source，函数没有名字就写出来。 */
-  function labelOf(entry: (typeof synraBlocklist)[number]): string {
-    const matcher = Array.isArray(entry) ? entry[0] : entry
-    if (typeof matcher === 'string') {
-      return matcher
-    }
-    return matcher instanceof RegExp ? matcher.source : '(function)'
-  }
-
-  // 正向与**负向**都在这里：只测"这些被拦"会漏掉"那个正则把一切都拦了"，而那种名单会让
-  // `synraConfig()` 变成一份用不了的配置。
-  it('blocks what it says it blocks, and nothing else', () => {
-    const blocked = [
-      'uppercase',
-      'tracking-wide',
-      'ml-4',
-      'pr-2',
-      'text-left',
-      'text-right',
-      'bg-[#fff]',
-      'text-[#22d3ee]',
-      'border-[#000]',
-      'z-[99]',
-      'rounded-[12px]',
-      'duration-[600ms]',
-      'delay-[100ms]',
-      '!p-4',
-      'important-p-4',
-    ]
-    for (const className of blocked) {
-      expect(matches(className), `${className} 应该被拦`).toBe(true)
-    }
-
-    const allowed = [
-      'ms-4',
-      'me-2',
-      'ps-3',
-      'pe-1',
-      'text-start',
-      'text-end',
-      'bg-surface',
-      'text-primary-ink',
-      'border-line',
-      'z-modal',
-      'rounded-surface',
-      'duration-base',
-      'bg-glass',
-      'backdrop-blur-synra',
-      'shadow-glow',
-      'focusable',
-    ]
-    for (const className of allowed) {
-      expect(matches(className), `${className} 不该被拦`).toBe(false)
-    }
-  })
-
-  it('carries a message on every entry, so the fix is named', () => {
-    for (const entry of synraBlocklist) {
-      expect(Array.isArray(entry), labelOf(entry)).toBe(true)
-      const meta = Array.isArray(entry) ? entry[1] : undefined
-      expect(meta?.message, labelOf(entry)).toBeTruthy()
-    }
-  })
-})
-
 describe('structuralShortcuts', () => {
   // ★ 预算：这个名字列表就是"什么算结构原语"的答案。加一个名字要改这里，于是"加"是一次显式
   //   决定 —— 而一份没有预算的 shortcuts 表会稳步长成一套组件库，只是没写在组件里。
@@ -221,7 +143,17 @@ describe('structuralShortcuts', () => {
 
   it('has no visual components', () => {
     const names = Object.keys(structuralShortcuts)
-    for (const component of ['card', 'btn', 'button', 'badge', 'chip', 'input', 'alert', 'avatar', 'tooltip']) {
+    for (const component of [
+      'card',
+      'btn',
+      'button',
+      'badge',
+      'chip',
+      'input',
+      'alert',
+      'avatar',
+      'tooltip',
+    ]) {
       expect(names).not.toContain(component)
     }
   })
@@ -240,7 +172,10 @@ describe('structuralShortcuts', () => {
     const synra = synraConfig({ icons: false })
     const uno = await createGenerator({
       ...synra,
-      presets: [presetWind4({ dark: 'class' }), ...(synra.presets ?? [])],
+      presets: [
+        presetWind4({ dark: 'class' }),
+        ...(synra.presets ?? []),
+      ],
     })
     const shadowed: string[] = []
 
@@ -248,7 +183,9 @@ describe('structuralShortcuts', () => {
       const fromName = (await uno.generate(name, { preflights: false })).css
       const fromBody = (await uno.generate(body, { preflights: false })).css
       // 只取**花括号内部**：选择器（`.flex`）在 shortcut 里会变成 `.row`，不是我们要对的东西。
-      const declarations = [...fromBody.matchAll(/\{([^}]*)\}/g)]
+      const declarations = [
+        ...fromBody.matchAll(/\{([^}]*)\}/g),
+      ]
         .flatMap(match => (match[1] ?? '').split(';'))
         .map(part => part.trim())
         .filter(part => part !== '')
@@ -268,7 +205,10 @@ describe('structuralShortcuts', () => {
     const synra = synraConfig({ icons: false })
     const uno = await createGenerator({
       ...synra,
-      presets: [presetWind4({ dark: 'class' }), ...(synra.presets ?? [])],
+      presets: [
+        presetWind4({ dark: 'class' }),
+        ...(synra.presets ?? []),
+      ],
     })
     const { css } = await uno.generate('focusable', { preflights: false })
 

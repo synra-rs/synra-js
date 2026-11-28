@@ -3,7 +3,11 @@ import { join } from 'node:path'
 const KERNEL_DIRECTORY = 'synra-core'
 
 export function kernelCandidates(root: string, coreRoot: string | undefined): string[] {
-  return [coreRoot, join(root, '..', KERNEL_DIRECTORY), join(root, KERNEL_DIRECTORY)].filter(
+  return [
+    coreRoot,
+    join(root, '..', KERNEL_DIRECTORY),
+    join(root, KERNEL_DIRECTORY),
+  ].filter(
     (candidate): candidate is string => candidate !== undefined && candidate !== '',
   )
 }
@@ -13,7 +17,9 @@ export function rustConvention(source: string, typeName: string): string | null 
   if (declaration === null)
     return null
   const before = source.slice(Math.max(0, declaration.index - 4_000), declaration.index)
-  const matches = [...before.matchAll(/#\[serde\([^)]*rename_all = "([a-zA-Z_-]+)"/g)]
+  const matches = [
+    ...before.matchAll(/#\[serde\([^)]*rename_all = "([a-zA-Z_-]+)"/g),
+  ]
   // ★ A convention belongs to this type only if no other type is declared between it and this one.
   //
   // The first version took the nearest preceding match, on the reasoning that it sits adjacent to the declaration. That
@@ -40,9 +46,15 @@ export function tsErrorCodes(wire: string): string[] {
   if (start < 0)
     return []
   const end = wire.indexOf('\n\n', start)
-  const block = wire.slice(start, end < 0 ? undefined : end)
-  return [...block.matchAll(/'([a-z_]+)'/g)].flatMap(match =>
-    match[1] === undefined ? [] : [match[1]],
+  const block = wire.slice(start, end < 0
+    ? undefined
+    : end)
+  return [
+    ...block.matchAll(/'([a-z_]+)'/g),
+  ].flatMap(match =>
+    match[1] === undefined
+      ? []
+      : [match[1]],
   )
 }
 
@@ -52,8 +64,12 @@ export function rustErrorCodes(source: string): string[] {
   const body = declaration?.[1]
   if (body === undefined)
     return []
-  const names = [...body.matchAll(/^\s{4}([A-Z][A-Za-z0-9]*),/gm)].flatMap(match =>
-    match[1] === undefined ? [] : [match[1]],
+  const names = [
+    ...body.matchAll(/^\s{4}([A-Z][A-Za-z0-9]*),/gm),
+  ].flatMap(match =>
+    match[1] === undefined
+      ? []
+      : [match[1]],
   )
   return names.map(name =>
     name

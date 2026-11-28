@@ -21,7 +21,10 @@
     }
   },
   "types": "./dist/index.d.ts",
-  "files": ["!dist/.tsbuildinfo", "dist"],
+  "files": [
+    "!dist/.tsbuildinfo",
+    "dist"
+  ],
   "engines": {
     "node": ">=20.19"
   },
@@ -34,7 +37,7 @@
     "sync": "esno ../../scripts/gen-protocol-types.ts"
   },
   "devDependencies": {
-    "typescript": "^5.7.0",
-    "vitest": "^3.0.0"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

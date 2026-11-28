@@ -68,7 +68,9 @@ export function checkPackages(context: ShapeContext): void {
 
         const entryFile = join(dist, 'index.d.ts')
         if (existsSync(entryFile)) {
-          const valueExports = [...read(entryFile).matchAll(/^export\s*\{([^}]*)\}/gm)].flatMap(
+          const valueExports = [
+            ...read(entryFile).matchAll(/^export\s*\{([^}]*)\}/gm),
+          ].flatMap(
             match =>
               (match[1] ?? '')
                 .split(',')
@@ -131,7 +133,9 @@ export function checkPackages(context: ShapeContext): void {
       for (const file of readdirSync(directory)) {
         if (!file.endsWith('.ts'))
           continue
-        declarations += [...read(join(directory, file)).matchAll(/export interface SynraResponse\b/g)]
+        declarations += [
+          ...read(join(directory, file)).matchAll(/export interface SynraResponse\b/g),
+        ]
           .length
       }
     }
@@ -161,7 +165,12 @@ export function checkPackages(context: ShapeContext): void {
     // ★ 名字从 `publishable` 改成 `versionSynced`：可发布的是**五个**，而共用一条版本线的是**四个**。
     //   把 `@synra/theme` 也加进这个数组会让人以为它属于这条线 —— 而它在设计上是独立的
     //   （`25 §4.1` 的 ★：它不 re-export 上面的包，也不被它们依赖，所以没有需要对代的代次）。
-    const versionSynced = ['client', 'protocol', 'synra', 'testkit'] as const
+    const versionSynced = [
+      'client',
+      'protocol',
+      'synra',
+      'testkit',
+    ] as const
     const versions = versionSynced.map((name) => {
       const manifest = JSON.parse(read(join(jsRoot, 'packages', name, 'package.json'))) as {
         readonly version?: string

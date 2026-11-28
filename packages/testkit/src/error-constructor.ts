@@ -12,7 +12,11 @@ export function synraError(code: ErrorCode, message: string, extra?: {
     code,
     message,
     retryable: extra?.retryable ?? ERROR_RETRYABLE[code],
-    ...(extra?.actions === undefined ? {} : { actions: extra.actions }),
-    ...(extra?.traceId === undefined ? {} : { traceId: extra.traceId }),
+    ...(extra?.actions === undefined
+      ? {}
+      : { actions: extra.actions }),
+    ...(extra?.traceId === undefined
+      ? {}
+      : { traceId: extra.traceId }),
   }
 }

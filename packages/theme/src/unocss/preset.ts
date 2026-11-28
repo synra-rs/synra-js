@@ -83,12 +83,18 @@ export function synraTheme(): SynraTheme {
     colors: synraThemeColors(),
     font: fontFamily,
     text: Object.fromEntries(
-      Object.entries(fontSize).map(([key, [fontSizeValue, lineHeight]]) => [key, { fontSize: fontSizeValue, lineHeight }]),
+      Object.entries(fontSize).map(([key, [fontSizeValue, lineHeight]]) => [
+        key,
+        { fontSize: fontSizeValue, lineHeight },
+      ]),
     ),
     breakpoint: breakpoints,
     // 从 `radius` 遍历出来：加一档圆角就自动多一个工具类（`rounded-control` / `-surface` / `-pill`）。
     radius: Object.fromEntries(
-      Object.entries(radius).map(([key]) => [kebab(key), `var(--synra-radius-${kebab(key)})`]),
+      Object.entries(radius).map(([key]) => [
+        kebab(key),
+        `var(--synra-radius-${kebab(key)})`,
+      ]),
     ),
     // ★ 这两个键名对应 Wind4 的 theme 结构：`duration-<key>` 读 `theme.duration[key]`，
     //   `ease-<key>` 读 `theme.ease[key]`，而 `transition-*` 使用默认值。

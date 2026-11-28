@@ -9,7 +9,9 @@ export class MockDevices {
   readonly namespace: DeviceNamespace
 
   constructor(execution: MockExecution, options: MockOptions, private readonly events: MockEvents) {
-    this.devices = [...(options.devices ?? [])]
+    this.devices = [
+      ...(options.devices ?? []),
+    ]
     this.namespace = {
       list: async () => execution.run('device', 'list', [], () => [...this.devices], { capability: 'device:list' }),
       send: async req => execution.run('device', 'send', [req], () => undefined, { capability: `device:send:${req.to}` }),
@@ -26,6 +28,8 @@ export class MockDevices {
 
   set(devices: readonly DeviceTarget[]): void {
     this.devices = [...devices]
-    this.events.deliver('device.changed', { devices: [...this.devices] })
+    this.events.deliver('device.changed', {
+      devices: [...this.devices],
+    })
   }
 }

@@ -8,7 +8,13 @@ import { checkProtocol } from './shapes/protocol'
 import { checkTheme } from './shapes/theme'
 
 const context = createShapeContext()
-for (const check of [checkProtocol, checkDtos, checkPackages, checkTheme, checkDistribution])
+for (const check of [
+  checkProtocol,
+  checkDtos,
+  checkPackages,
+  checkTheme,
+  checkDistribution,
+])
   check(context)
 if (context.problems.length) {
   console.error(`\n✗ shape check failed with ${context.problems.length} problem(s):\n`)

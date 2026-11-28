@@ -16,12 +16,19 @@ import { describe, expect, it } from 'vitest'
 
 /** 一个最小的事件。 */
 function logLine(line = 'x'): KernelEvent {
-  return { type: 'logLine', payload: { level: 'info', line } }
+  return {
+    type: 'logLine',
+    payload: { level: 'info', line },
+  }
 }
 
 /** 一个带序号的日志事件。 */
 function envelope(seq: number): SequencedKernelEvent {
-  return { seq, at: 0, ...logLine() }
+  return {
+    seq,
+    at: 0,
+    ...logLine(),
+  }
 }
 
 describe('the event envelope', () => {

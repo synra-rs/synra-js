@@ -72,7 +72,9 @@ export class MockSynraClient implements SynraClient {
 
   clearCalls(): void { this.calls.length = 0 }
   describeCalls(): string {
-    return this.calls.map(call => `${call.ns}.${call.method}(${String(call.args.length)} args)${call.refused ? ` -> ${call.refused.code}` : ''}`).join('\n')
+    return this.calls.map(call => `${call.ns}.${call.method}(${String(call.args.length)} args)${call.refused
+      ? ` -> ${call.refused.code}`
+      : ''}`).join('\n')
   }
 
   /** Replace responses after policy checks. Setting a stub is not a business call. */

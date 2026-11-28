@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.12",
   "private": true,
-  "packageManager": "pnpm@11.15.1",
+  "packageManager": "pnpm@12.23.0",
   "author": "imba97",
   "license": "MIT",
   "homepage": "https://github.com/synra-rs/synra-js#readme",
@@ -18,9 +18,9 @@
     "node": ">=20.19"
   },
   "scripts": {
-    "clean": "pnpm -r exec rm -rf dist",
-    "build": "pnpm run clean && pnpm -r build",
-    "test": "pnpm -r test && pnpm run test:scripts",
+    "clean:dist": "pnpm -r --no-sort exec rm -rf dist",
+    "build": "pnpm run clean:dist && tsc -b",
+    "test": "pnpm -r --no-sort run test && pnpm run test:scripts",
     "check": "tsc -b && pnpm run types:consumer && pnpm run shapes && pnpm run docs:types",
     "docs:types": "esno scripts/check-doc-snippets.ts",
     "types:consumer": "esno scripts/link-dist.ts && tsc -p packages/client/type-tests/tsconfig.json",
@@ -34,13 +34,13 @@
     "test:scripts": "vitest run scripts"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^9.5.1",
-    "@types/node": "^24.0.0",
-    "bumpp": "^10.1.0",
-    "eslint": "^10.12.0",
+    "@antfu/eslint-config": "^10.0.0",
+    "@types/node": "^26.6.11",
+    "bumpp": "^12.3.0",
+    "eslint": "^10.15.0",
     "esno": "^4.8.0",
     "jiti": "^2.7.0",
-    "typescript": "^5.7.0",
-    "vitest": "^3.0.0"
+    "typescript": "6.0.3",
+    "vitest": "^5.1.2"
   }
 }

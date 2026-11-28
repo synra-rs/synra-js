@@ -16,7 +16,9 @@ import { contrast } from './contrast.js'
 
 /** 解析一个对比度端点：`glassBase` 指的是玻璃的**不透明基底**，不是一支颜色。 */
 function endpoint(name: ContrastPair['foreground']): string {
-  return name === 'glassBase' ? glass.base : colors[name]
+  return name === 'glassBase'
+    ? glass.base
+    : colors[name]
 }
 
 describe('cssVariables', () => {

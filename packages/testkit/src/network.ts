@@ -13,7 +13,9 @@ export function createMockResponse(body: string | Uint8Array, options: {
   readonly url?: string
   readonly redirected?: boolean
 } = {}): SynraResponse {
-  const bytes = typeof body === 'string' ? new TextEncoder().encode(body) : body.slice()
+  const bytes = typeof body === 'string'
+    ? new TextEncoder().encode(body)
+    : body.slice()
   let consumed = false
   const consume = (): Uint8Array => {
     if (consumed)
@@ -25,7 +27,10 @@ export function createMockResponse(body: string | Uint8Array, options: {
   return {
     status,
     statusText: options.statusText ?? '',
-    headers: Object.fromEntries(Object.entries(options.headers ?? {}).map(([key, value]) => [key.toLowerCase(), value])),
+    headers: Object.fromEntries(Object.entries(options.headers ?? {}).map(([key, value]) => [
+      key.toLowerCase(),
+      value,
+    ])),
     url: options.url ?? '',
     redirected: options.redirected ?? false,
     ok: status >= 200 && status < 300,
@@ -68,10 +73,20 @@ function authorize(execution: MockExecution, input: string, init: SynraFetchInit
   if (encoder.encode(url.href).length > MAX_URL_BYTES)
     throw createSynraError('invalid_argument')
   const host = url.hostname.toLowerCase().replace(/\.$/, '')
-  const method = init.method === undefined ? 'GET' : init.method
+  const method = init.method === undefined
+    ? 'GET'
+    : init.method
   const operation = `network:fetch:${host}:${method}`
-  if (host.includes('*') || parseCapability(operation) === undefined || !['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD'].includes(method))
+  if (host.includes('*') || parseCapability(operation) === undefined || ![
+    'GET',
+    'POST',
+    'PUT',
+    'PATCH',
+    'DELETE',
+    'HEAD',
+  ].includes(method)) {
     throw createSynraError('invalid_argument')
+  }
   execution.require(operation, execution.capabilities.canFetch(host, method))
   if (url.protocol !== 'https:')
     throw createSynraError('scheme_not_allowed', { reason: 'plain http is not allowed by the host' })
@@ -79,8 +94,13 @@ function authorize(execution: MockExecution, input: string, init: SynraFetchInit
 
 export function createNetwork(execution: MockExecution): NetworkNamespace {
   return {
-    fetch: async (input, init) => execution.run('network', 'fetch', init === undefined ? [input] : [input, init], () => {
+    fetch: async (input, init) => execution.run('network', 'fetch', init === undefined
+      ? [input]
+      : [input, init], () => {
       throw createSynraError('internal', { reason: 'network.fetch requires an explicit response stub' })
-    }, { feature: 'network.fetch', validate: () => authorize(execution, input, init ?? {}) }),
+    }, {
+      feature: 'network.fetch',
+      validate: () => authorize(execution, input, init ?? {}),
+    }),
   }
 }

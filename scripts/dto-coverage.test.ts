@@ -27,7 +27,9 @@ describe('dto coverage across generated modules', () => {
     const changed = source.replace(`export interface ${name} {`, `export interface Removed${name} {`)
     expect(changed).not.toBe(source)
     const read = context.read
-    context.read = candidate => candidate === path ? changed : read(candidate)
+    context.read = candidate => candidate === path
+      ? changed
+      : read(candidate)
 
     checkDtos(context)
     expect(context.problems.some(problem =>
@@ -36,17 +38,72 @@ describe('dto coverage across generated modules', () => {
   })
 
   it.each([
-    ['ui-activity.ts', 'IntentSnapshot', 'traceId', 'trace_id'],
-    ['ui-activity.ts', 'IntentSnapshot', 'retry', 'retry'],
-    ['ui-plugins.ts', 'PluginSnapshot', 'dataPath', 'data_path'],
-    ['ui-plugins.ts', 'PluginSnapshot', 'localSource', 'local_source'],
-    ['ui-plugins.ts', 'PluginSnapshot', 'stateReason', 'state_reason'],
-    ['ui-plugins.ts', 'PluginSnapshot', 'hasUi', 'has_ui'],
-    ['ui-plugins.ts', 'PluginSnapshot', 'requested', 'requested'],
-    ['ui-plugins.ts', 'PluginSnapshot', 'updateCheckedAtMs', 'update_checked_at_ms'],
-    ['ui-plugins.ts', 'UpdateInfo', 'pluginId', 'plugin_id'],
-    ['ui-plugins.ts', 'CatalogQuery', 'offset', 'offset'],
-    ['ui-plugins.ts', 'CatalogQuery', 'sort', 'sort'],
+    [
+      'ui-activity.ts',
+      'IntentSnapshot',
+      'traceId',
+      'trace_id',
+    ],
+    [
+      'ui-activity.ts',
+      'IntentSnapshot',
+      'retry',
+      'retry',
+    ],
+    [
+      'ui-plugins.ts',
+      'PluginSnapshot',
+      'dataPath',
+      'data_path',
+    ],
+    [
+      'ui-plugins.ts',
+      'PluginSnapshot',
+      'localSource',
+      'local_source',
+    ],
+    [
+      'ui-plugins.ts',
+      'PluginSnapshot',
+      'stateReason',
+      'state_reason',
+    ],
+    [
+      'ui-plugins.ts',
+      'PluginSnapshot',
+      'hasUi',
+      'has_ui',
+    ],
+    [
+      'ui-plugins.ts',
+      'PluginSnapshot',
+      'requested',
+      'requested',
+    ],
+    [
+      'ui-plugins.ts',
+      'PluginSnapshot',
+      'updateCheckedAtMs',
+      'update_checked_at_ms',
+    ],
+    [
+      'ui-plugins.ts',
+      'UpdateInfo',
+      'pluginId',
+      'plugin_id',
+    ],
+    [
+      'ui-plugins.ts',
+      'CatalogQuery',
+      'offset',
+      'offset',
+    ],
+    [
+      'ui-plugins.ts',
+      'CatalogQuery',
+      'sort',
+      'sort',
+    ],
   ])('detects field drift in %s: %s.%s', (module, name, field, rustField) => {
     const context = createShapeContext()
     const path = join(context.jsRoot, 'packages/protocol/src/generated', module)
@@ -54,7 +111,9 @@ describe('dto coverage across generated modules', () => {
     const changed = source.replaceAll(`readonly ${field}`, `readonly removed${field}`)
     expect(changed).not.toBe(source)
     const read = context.read
-    context.read = candidate => candidate === path ? changed : read(candidate)
+    context.read = candidate => candidate === path
+      ? changed
+      : read(candidate)
 
     checkDtos(context)
     expect(context.problems.some(problem =>

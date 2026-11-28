@@ -13,12 +13,18 @@ describe('capability gating', () => {
   })
 
   it('allows a call the plugin has been granted', async () => {
-    const synra = createMockClient({ capabilities: ['device:list'], devices })
+    const synra = createMockClient({
+      capabilities: ['device:list'],
+      devices,
+    })
     await expect(synra.device.list()).resolves.toEqual(devices)
   })
 
   it('retains offline devices with an explicit online flag', async () => {
-    const synra = createMockClient({ capabilities: ['device:list'], devices })
+    const synra = createMockClient({
+      capabilities: ['device:list'],
+      devices,
+    })
     const listed = await synra.device.list()
     expect(listed.map(device => device.deviceId)).toEqual(['dev_a', 'dev_b'])
   })
@@ -26,24 +32,36 @@ describe('capability gating', () => {
   it('covers a qualified capability with a wildcard grant', async () => {
     // `device:send:*` covers `device:send:dev_a`, which is how a plugin that sends to any device
     // declares itself.
-    const synra = createMockClient({ capabilities: ['device:send:*'] })
+    const synra = createMockClient({
+      capabilities: ['device:send:*'],
+    })
     await expect(
-      synra.device.send({ to: 'dev_a', event: 'chat.text', payload: { body: 'hi' } }),
+      synra.device.send({
+        to: 'dev_a',
+        event: 'chat.text',
+        payload: { body: 'hi' },
+      }),
     ).resolves.toBeUndefined()
   })
 
   it('does not cover a different capability with a wildcard grant', async () => {
     // The mistake a wildcard makes possible: granting one domain's family must not grant another's.
-    const synra = createMockClient({ capabilities: ['device:send:*'] })
+    const synra = createMockClient({
+      capabilities: ['device:send:*'],
+    })
     await expectCode(synra.device.broadcast({ event: 'x' }), 'capability_denied')
   })
 
   it('rejects a universal wildcard that the core DSL does not accept', () => {
-    expect(() => createMockClient({ capabilities: ['*'] })).toThrow('invalid capability')
+    expect(() => createMockClient({
+      capabilities: ['*'],
+    })).toThrow('invalid capability')
   })
 
   it('refuses a storage read without the read capability', async () => {
-    const synra = createMockClient({ capabilities: ['storage:local:write'] })
+    const synra = createMockClient({
+      capabilities: ['storage:local:write'],
+    })
     await expectCode(synra.storage.get('k'), 'capability_denied')
     await expect(synra.storage.set('k', 1)).resolves.toBeUndefined()
   })

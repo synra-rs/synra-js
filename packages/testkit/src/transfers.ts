@@ -43,10 +43,17 @@ export class MockTransfers {
         const emit = (state: TransferStatus): void => {
           if (active && state.revision > revision) {
             revision = state.revision
-            handler({ ...state, ratio: state.totalBytes === 0 ? 0 : Math.min(1, state.receivedBytes / state.totalBytes) })
+            handler({
+              ...state,
+              ratio: state.totalBytes === 0
+                ? 0
+                : Math.min(1, state.receivedBytes / state.totalBytes),
+            })
           }
         }
-        const off = this.states.has(id) ? events.onTransfer(id, emit, options) : undefined
+        const off = this.states.has(id)
+          ? events.onTransfer(id, emit, options)
+          : undefined
         queueMicrotask(() => {
           if (!active)
             return

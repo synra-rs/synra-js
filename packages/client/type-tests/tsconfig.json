@@ -13,7 +13,6 @@
   "extends": "../../../tsconfig.base.json",
   "compilerOptions": {
     "composite": false,
-    "baseUrl": ".",
     "paths": {
       "@synra/protocol": ["../../protocol/dist/index.d.ts"]
     },

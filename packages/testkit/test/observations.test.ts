@@ -5,7 +5,11 @@ import { devices, expectCode } from './fixtures'
 
 describe('device changes and transfer progress', () => {
   it('notifies device watchers when the set changes', () => {
-    const synra = createMockClient({ capabilities: ['device:list'], hostFeatures: ['device.onChange'], devices })
+    const synra = createMockClient({
+      capabilities: ['device:list'],
+      hostFeatures: ['device.onChange'],
+      devices,
+    })
     const handler = vi.fn()
     const unsubscribe = synra.device.onChange(handler)
     synra.setDevices([devices[0]!])
@@ -16,7 +20,10 @@ describe('device changes and transfer progress', () => {
   })
 
   it('notifies progress watchers for one transfer only', () => {
-    const synra = createMockClient({ hostFeatures: ['transfer.onProgress'], capabilities: ['file:transfer:send'] })
+    const synra = createMockClient({
+      hostFeatures: ['transfer.onProgress'],
+      capabilities: ['file:transfer:send'],
+    })
     const handler = vi.fn()
     const progress: TransferProgress = {
       transferId: 't2',
@@ -43,7 +50,9 @@ describe('device changes and transfer progress', () => {
   })
 
   it('returns a transfer id from a send', async () => {
-    const synra = createMockClient({ capabilities: ['file:transfer:send'] })
+    const synra = createMockClient({
+      capabilities: ['file:transfer:send'],
+    })
     const id = await synra.transfer.send({
       to: 'dev_a',
       file: new Blob(['x']),
@@ -55,7 +64,11 @@ describe('device changes and transfer progress', () => {
   it('refuses a transfer without the capability', async () => {
     const synra = createMockClient({ capabilities: [] })
     await expectCode(
-      synra.transfer.send({ to: 'dev_a', file: new Blob(['x']), fileName: 'x.txt' }),
+      synra.transfer.send({
+        to: 'dev_a',
+        file: new Blob(['x']),
+        fileName: 'x.txt',
+      }),
       'capability_denied',
     )
   })

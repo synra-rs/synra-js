@@ -9,7 +9,9 @@ import { kernelCandidates } from './shapes/parsers'
 const roots = kernelCandidates(process.cwd(), process.env.SYNRA_CORE_ROOT)
 const rust = roots.flatMap((root) => {
   try {
-    return [readFileSync(resolve(root, 'crates/synra-ipc/src/dto/pairing.rs'), 'utf8')]
+    return [
+      readFileSync(resolve(root, 'crates/synra-ipc/src/dto/pairing.rs'), 'utf8'),
+    ]
   }
   catch {
     return []

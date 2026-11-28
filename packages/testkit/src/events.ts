@@ -26,7 +26,9 @@ export class MockEvents {
         const match = compileEventPattern(pattern)
         return execution.sync('event', 'subscribe', [pattern], () => {
           return this.register((name) => {
-            const grant = isCustomEventName(name) ? `event:subscribe:${name}` : TOPIC_GRANTS.find(([topic]) => topic === name)?.[1]
+            const grant = isCustomEventName(name)
+              ? `event:subscribe:${name}`
+              : TOPIC_GRANTS.find(([topic]) => topic === name)?.[1]
             return (match?.(name) ?? false) && (grant === undefined || execution.capabilities.can(grant))
           }, payload => handler(payload as T), options)
         }, {

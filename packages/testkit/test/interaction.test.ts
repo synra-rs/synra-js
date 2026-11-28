@@ -7,7 +7,12 @@ describe('an author can run a plugin without a host', () => {
     // The end-to-end shape: the mock is configured like a host, the plugin's code runs against it, and
     // the calls are asserted. No host, no IPC, no Tauri.
     const synra = createMockClient({
-      capabilities: ['device:list', 'device:send:*', 'storage:local:read', 'storage:local:write'],
+      capabilities: [
+        'device:list',
+        'device:send:*',
+        'storage:local:read',
+        'storage:local:write',
+      ],
       devices,
       platformCapabilities: ['open_url'],
       hostFeatures: ['device.onChange'],
@@ -15,7 +20,11 @@ describe('an author can run a plugin without a host', () => {
 
     const online = await synra.device.list()
     const target = online[0]!
-    await synra.device.send({ to: target.deviceId, event: 'chat.text', payload: { body: 'hi' } })
+    await synra.device.send({
+      to: target.deviceId,
+      event: 'chat.text',
+      payload: { body: 'hi' },
+    })
     await synra.storage.set('last-target', target.deviceId)
     synra.log.info('sent')
 

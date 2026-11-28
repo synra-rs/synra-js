@@ -46,7 +46,9 @@ export class MockExecution {
   require(capability: string, allowed = this.capabilities.can(capability)): void {
     if (!allowed) {
       throw synraError('capability_denied', `the plugin has not been granted ${capability}`, {
-        actions: [{ kind: 'requestCapability', capability }],
+        actions: [
+          { kind: 'requestCapability', capability },
+        ],
       })
     }
   }
@@ -68,7 +70,9 @@ export class MockExecution {
     const stub = this.stubs.get(`${ns}.${method}`)
     if (stub?.kind === 'failure')
       throw stub.reason
-    return stub?.kind === 'value' ? stub.value as T : operation()
+    return stub?.kind === 'value'
+      ? stub.value as T
+      : operation()
   }
 
   sync<T>(ns: string, method: string, args: readonly unknown[], operation: () => T, policy: CallPolicy = {}): T {

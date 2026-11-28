@@ -81,8 +81,14 @@ export function publishOrder(packages: readonly PackageInfo[]): string[] {
       // The cycle, from where it was entered, so the message names the loop rather than the whole graph.
       const from = path.indexOf(entry.name)
       throw new OrderError(
-        `these packages depend on each other, so no publish order exists: ${[...path.slice(from), entry.name].join(' -> ')}`,
-        [...path.slice(from), entry.name],
+        `these packages depend on each other, so no publish order exists: ${[
+          ...path.slice(from),
+          entry.name,
+        ].join(' -> ')}`,
+        [
+          ...path.slice(from),
+          entry.name,
+        ],
       )
     }
     visiting.add(entry.name)
@@ -129,7 +135,10 @@ export function readWorkspace(root: string): PackageInfo[] {
     if (parsed.name === undefined || parsed.name === '') {
       throw new OrderError(`${manifest} has no name`, [entry.name])
     }
-    const declared = { ...parsed.dependencies, ...parsed.peerDependencies }
+    const declared = {
+      ...parsed.dependencies,
+      ...parsed.peerDependencies,
+    }
     found.push({
       name: parsed.name,
       directory: `packages/${entry.name}`,
@@ -144,7 +153,14 @@ export function readWorkspace(root: string): PackageInfo[] {
 
 /** Publishes one package, or prints what it would run. */
 function publish(root: string, entry: PackageInfo, execute: boolean, provenance: boolean): void {
-  const args = ['--filter', entry.name, 'publish', '--access', 'public', '--no-git-checks']
+  const args = [
+    '--filter',
+    entry.name,
+    'publish',
+    '--access',
+    'public',
+    '--no-git-checks',
+  ]
   if (provenance) {
     args.push('--provenance')
   }
@@ -175,7 +191,9 @@ function publish(root: string, entry: PackageInfo, execute: boolean, provenance:
 export function resumeFrom(order: readonly string[], from: string): string[] {
   const at = order.indexOf(from)
   if (at === -1) {
-    const known = order.length > 0 ? order.join(', ') : '(nothing to publish)'
+    const known = order.length > 0
+      ? order.join(', ')
+      : '(nothing to publish)'
     // ★ `involved` 是构造函数的第二个参数，而这里原来漏了它 —— 于是 `error.involved` 是 `undefined`。
     //   它在两个 throw 点都漏了，而**没有任何东西会发现**：`scripts/` 不在任何构建工程里
     //   （每包的 `tsconfig.json` 只收自己的 `src/`），而 eslint 不做类型检查。是 `tsconfig.lint.json`
@@ -218,7 +236,9 @@ function main(): void {
   // ★ Resuming is a named starting point rather than a flag that says "try again": which packages already went out is a
   // fact the operator has and this script cannot discover without the registry.
   const from = fromArgument(process.argv)
-  const remaining = from === undefined ? order : resumeFrom(order, from)
+  const remaining = from === undefined
+    ? order
+    : resumeFrom(order, from)
 
   if (!execute) {
     process.stdout.write('publish order (pass --publish to run it):\n')

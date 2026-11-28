@@ -14,6 +14,16 @@ export async function expectCode(operation: Promise<unknown>, code: string): Pro
 }
 
 export const devices = [
-  { deviceId: 'dev_a', displayName: 'My PC', platform: 'linux' as const, online: true },
-  { deviceId: 'dev_b', displayName: 'Laptop', platform: 'macos' as const, online: false },
+  {
+    deviceId: 'dev_a',
+    displayName: 'My PC',
+    platform: 'linux' as const,
+    online: true,
+  },
+  {
+    deviceId: 'dev_b',
+    displayName: 'Laptop',
+    platform: 'macos' as const,
+    online: false,
+  },
 ]

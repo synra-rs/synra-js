@@ -6,8 +6,8 @@
  * `--fix` is the only formatter in this repository, which is why there is no Prettier.
  *
  * ★ **Type-aware rules are on.** `tsconfig.lint.json` covers every file in the repository, so a
- * script or a test is linted with the same type information as the source it reads. The build's
- * per-package projects cannot cover them, which is the whole reason that project exists.
+ * script or a test is linted with the same type information as the source it reads. The root
+ * TypeScript project inherits the same coverage for editor diagnostics.
  */
 import antfu from '@antfu/eslint-config'
 
@@ -30,19 +30,8 @@ export default antfu(
     typescript: {
       tsconfigPath: './tsconfig.lint.json',
 
-      // ★ **The project service cannot cover this repository, so the legacy `project` is used.**
-      //
-      // The service discovers projects **by the file name `tsconfig.json`**. This repository's root
-      // one is a solution file (references only), and each package's covers just its own `src/` — so
-      // a script, a test or a `vitest.config.ts` belongs to no project at all. Its fallback,
-      // `allowDefaultProject`, is capped at **8 files** and we have twenty-odd, so raising it is not
-      // an option. `tsconfig.lint.json` exists exactly for this: one project that covers every file,
-      // which the legacy option takes directly.
-      //
-      // The cost is written down rather than hidden: the legacy path type-checks through a program
-      // instead of the incremental service, so linting is slower. The alternative was seven more
-      // `tsconfig.json` files (one per `test/` directory plus `scripts/`), which is seven more places
-      // for "which project covers this file" to be answered differently.
+      // An explicit project gives ESLint one view of the workspace. Its path mappings resolve
+      // workspace packages to source files, so lint can run before declarations are built.
       parserOptions: {
         projectService: false,
         project: ['./tsconfig.lint.json'],

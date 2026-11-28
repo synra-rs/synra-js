@@ -123,8 +123,9 @@ try {
           skipLibCheck: true,
           types: ['@synra/client'],
           typeRoots: [typeRoots],
-          baseUrl: '.',
-          paths: { vue: ['./vue-shim.d.ts'] },
+          paths: {
+            vue: ['./vue-shim.d.ts'],
+          },
         },
         include: ['.'],
       },
@@ -134,7 +135,12 @@ try {
   )
 
   try {
-    execFileSync('pnpm', ['exec', 'tsc', '-p', join(scratch, 'tsconfig.json')], {
+    execFileSync('pnpm', [
+      'exec',
+      'tsc',
+      '-p',
+      join(scratch, 'tsconfig.json'),
+    ], {
       cwd: jsRoot,
       stdio: 'pipe',
       encoding: 'utf8',

@@ -58,11 +58,16 @@ export function checkProtocol(context: ShapeContext): void {
   const wirePath = join(jsRoot, 'packages', 'protocol', 'src', 'generated', 'wire.ts')
   const wire = read(wirePath)
 
-  const rustFiles = existsSync(PROTOCOL_CRATE) ? rustSources(PROTOCOL_CRATE) : []
+  const rustFiles = existsSync(PROTOCOL_CRATE)
+    ? rustSources(PROTOCOL_CRATE)
+    : []
 
   const rustSource
     = rustFiles.length > 0
-      ? [...rustFiles.map(path => read(path)), read(join(context.dtoDirectory, 'pairing.rs'))].join('\n')
+      ? [
+          ...rustFiles.map(path => read(path)),
+          read(join(context.dtoDirectory, 'pairing.rs')),
+        ].join('\n')
       : null
 
   if (rustSource === null) {
@@ -100,7 +105,13 @@ export function checkProtocol(context: ShapeContext): void {
     for (const problem of pairingShapeProblems(rustSource, read(join(jsRoot, 'packages/protocol/src/generated/ui.ts'))))
       fail('pairing-contract', problem)
     const credentials = read(join(jsRoot, 'packages/protocol/src/generated/credentials.ts'))
-    for (const name of ['CredentialEnrollment', 'CredentialRecovery', 'CredentialSnapshot', 'CredentialCleanupReport', 'CredentialRepairReport']) {
+    for (const name of [
+      'CredentialEnrollment',
+      'CredentialRecovery',
+      'CredentialSnapshot',
+      'CredentialCleanupReport',
+      'CredentialRepairReport',
+    ]) {
       for (const problem of requiredRecordProblems(rustSource, credentials, name))
         fail('credential-contract', problem)
     }
@@ -140,15 +151,22 @@ export function checkProtocol(context: ShapeContext): void {
     // shape guard valid across both checkouts instead of treating a harmless module move as a broken contract.
     const framePath = join(PROTOCOL_CRATE, 'frame.rs')
     const frameModulePath = join(PROTOCOL_CRATE, 'frame', 'mod.rs')
-    const frameSource = read(existsSync(framePath) ? framePath : frameModulePath)
+    const frameSource = read(existsSync(framePath)
+      ? framePath
+      : frameModulePath)
     const declaration = /pub enum FrameKind\s*\{([\s\S]*?)\n\}/.exec(frameSource)
     const body = declaration?.[1]
     if (body === undefined) {
       fail('rust', 'FrameKind was not found in frame.rs')
     }
     else {
-      const rustKinds = [...body.matchAll(/^\s{4}([A-Z][A-Za-z0-9]*) = (0x[0-9a-fA-F]+),/gm)].map(
-        match => ({ name: match[1] ?? '', value: Number.parseInt(match[2] ?? '0', 16) }),
+      const rustKinds = [
+        ...body.matchAll(/^\s{4}([A-Z][A-Za-z0-9]*) = (0x[0-9a-fA-F]+),/gm),
+      ].map(
+        match => ({
+          name: match[1] ?? '',
+          value: Number.parseInt(match[2] ?? '0', 16),
+        }),
       )
       for (const kind of rustKinds) {
         const inTs = new RegExp(`${kind.name}: (0x[0-9a-fA-F]+)`).exec(wire)

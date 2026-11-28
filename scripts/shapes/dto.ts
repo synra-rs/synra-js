@@ -29,7 +29,12 @@ export function checkDtos(context: ShapeContext): void {
       const serializedDtos: string[] = []
       // Event envelopes are mirrored as intersections and checked by serde fixtures in the App.
       // Index the Rust event declarations here so their named payloads have a source in reverse coverage.
-      const rustRoots = [dtoDirectory, join(dtoDirectory, '..', 'event'), protocolDirectory, METRICS_CRATE]
+      const rustRoots = [
+        dtoDirectory,
+        join(dtoDirectory, '..', 'event'),
+        protocolDirectory,
+        METRICS_CRATE,
+      ]
       for (const root of rustRoots) {
         if (!existsSync(root)) {
           continue
@@ -43,7 +48,9 @@ export function checkDtos(context: ShapeContext): void {
             const inner = match[2]
             if (structName === undefined || inner === undefined)
               continue
-            const fields = [...inner.matchAll(/^\s*pub (\w+):/gm)].map(f => f[1]).filter(f => f !== undefined)
+            const fields = [
+              ...inner.matchAll(/^\s*pub (\w+):/gm),
+            ].map(f => f[1]).filter(f => f !== undefined)
             rustFields.set(structName, fields)
             if (root === dtoDirectory) {
               dtoFields.set(structName, fields)
@@ -65,7 +72,9 @@ export function checkDtos(context: ShapeContext): void {
             continue
           tsFields.set(
             iface,
-            [...inner.matchAll(/readonly (\w+)\??:/g)].map(f => f[1]).filter(f => f !== undefined),
+            [
+              ...inner.matchAll(/readonly (\w+)\??:/g),
+            ].map(f => f[1]).filter(f => f !== undefined),
           )
         }
       }
@@ -109,7 +118,9 @@ export function checkDtos(context: ShapeContext): void {
        * 线协议上的东西而是界面自己封的。把它们当失败，那么唯一的"修法"就是删掉一个真正在用的类型 ——
        * 而那正是这项检查最不该鼓励的动作。所以这里列出来，让人看一眼，而不是让 CI 变红。
        */
-      const unbacked = [...tsFields.keys()].filter(name => !rustFields.has(name))
+      const unbacked = [
+        ...tsFields.keys(),
+      ].filter(name => !rustFields.has(name))
       if (unbacked.length > 0) {
         evidence.push(
           `dto-coverage: ${String(unbacked.length)} 个 TS interface 没有同名 Rust struct（界面侧的组合类型）：${
@@ -121,7 +132,9 @@ export function checkDtos(context: ShapeContext): void {
         fail('dto-optionality', problem)
       evidence.push('DTO fields omitted by serde are optional in TypeScript')
 
-      const agreed = [...dtoFields.keys()].filter(n => tsFields.has(n)).length
+      const agreed = [
+        ...dtoFields.keys(),
+      ].filter(n => tsFields.has(n)).length
       evidence.push(
         `dto-coverage: Rust ${String(dtoFields.size)} 个 DTO 逐字段对照，${String(agreed)} 个对得上；`
         + `TypeScript 镜像共 ${String(tsFields.size)} 个 interface`,

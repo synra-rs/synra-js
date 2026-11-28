@@ -5,7 +5,13 @@ import { join } from 'node:path'
 export function checkDistribution(context: ShapeContext): void {
   const { jsRoot, read, fail, evidence } = context
   {
-    const publishable = ['client', 'protocol', 'synra', 'testkit', 'theme'] as const
+    const publishable = [
+      'client',
+      'protocol',
+      'synra',
+      'testkit',
+      'theme',
+    ] as const
     const missing: string[] = []
     let checked = 0
 
@@ -76,7 +82,13 @@ export function checkDistribution(context: ShapeContext): void {
     else {
       const expected = read(rootLicense)
       const drifted: string[] = []
-      for (const name of ['client', 'protocol', 'synra', 'testkit', 'theme'] as const) {
+      for (const name of [
+        'client',
+        'protocol',
+        'synra',
+        'testkit',
+        'theme',
+      ] as const) {
         const copy = join(jsRoot, 'packages', name, 'LICENSE')
         if (!existsSync(copy)) {
           drifted.push(`${name} 没有 LICENSE`)

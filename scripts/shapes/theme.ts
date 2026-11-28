@@ -32,7 +32,9 @@ export function checkTheme(context: ShapeContext): void {
 
     // 入口的声明里不该出现任何一个这样的依赖。查 `dist` 是因为发布出去的就是它；没构建时跳过并说明。
     const themeEntry = join(themeDirectory, 'dist', 'index.d.ts')
-    const entrySource = existsSync(themeEntry) ? read(themeEntry) : null
+    const entrySource = existsSync(themeEntry)
+      ? read(themeEntry)
+      : null
 
     for (const layer of externalLayers) {
       if (manifest.peerDependencies?.[layer.dependency] === undefined) {

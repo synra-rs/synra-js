@@ -69,8 +69,8 @@
   },
   "devDependencies": {
     "ant-design-vue": "4.2.6",
-    "typescript": "^5.7.0",
-    "unocss": "^66.11.0",
-    "vitest": "^3.0.0"
+    "typescript": "^7.0.2",
+    "unocss": "^66.13.0",
+    "vitest": "^5.1.2"
   }
 }

@@ -19,13 +19,20 @@ export function createEnvironment(execution: MockExecution, options: MockOptions
 
 export function createLog(execution: MockExecution, prefix = ''): LogNamespace {
   const emit = (level: string) => (message: string, context?: Record<string, unknown>): void =>
-    execution.sync('log', level, [prefix ? `${prefix} ${message}` : message, context], () => undefined)
+    execution.sync('log', level, [
+      prefix
+        ? `${prefix} ${message}`
+        : message,
+      context,
+    ], () => undefined)
   return {
     trace: emit('trace'),
     debug: emit('debug'),
     info: emit('info'),
     warn: emit('warn'),
     error: emit('error'),
-    child: inner => createLog(execution, prefix ? `${prefix} ${inner}` : inner),
+    child: inner => createLog(execution, prefix
+      ? `${prefix} ${inner}`
+      : inner),
   }
 }

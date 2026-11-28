@@ -11,7 +11,9 @@ describe('progressive enhancement', () => {
   })
 
   it('reports which features the host implements', () => {
-    const synra = createMockClient({ hostFeatures: ['device.pick'] })
+    const synra = createMockClient({
+      hostFeatures: ['device.pick'],
+    })
     expect(synra.device.supported).toEqual(['device.pick'])
     expect(synra.env.hostSupports('device.pick')).toBe(true)
     expect(synra.env.hostSupports('device.onChange')).toBe(false)
@@ -26,7 +28,9 @@ describe('progressive enhancement', () => {
     })
     const listed = await synra.device.list()
     const canPick = synra.device.supported.includes('device.pick')
-    const chosen = canPick ? await synra.device.pick() : (listed[0]?.deviceId ?? null)
+    const chosen = canPick
+      ? await synra.device.pick()
+      : (listed[0]?.deviceId ?? null)
     expect(chosen).toBe('dev_a')
   })
 

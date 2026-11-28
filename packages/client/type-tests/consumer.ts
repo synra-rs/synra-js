@@ -26,7 +26,11 @@ export function requireSynra(): typeof synra {
 }
 
 export async function sendIfAvailable(to: string): Promise<void> {
-  await window.synra?.device.send({ to, event: 'chat.text', payload: { body: 'hi' } })
+  await window.synra?.device.send({
+    to,
+    event: 'chat.text',
+    payload: { body: 'hi' },
+  })
 }
 
 // ── 全局 Unsubscribe 可用，不需要 import ────────────────────────────────────
@@ -110,5 +114,7 @@ export async function invokeSend(target: string): Promise<{ messageId: string }>
 
 // A plugin can read diagnostic context after the public error guard narrows unknown.
 export function errorDetails(error: unknown): unknown {
-  return synra.isSynraError(error) ? error.details : undefined
+  return synra.isSynraError(error)
+    ? error.details
+    : undefined
 }

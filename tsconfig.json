@@ -1,10 +1,10 @@
 {
+  "extends": "./tsconfig.lint.json",
   "references": [
     { "path": "packages/protocol" },
     { "path": "packages/client" },
     { "path": "packages/synra" },
     { "path": "packages/testkit" },
     { "path": "packages/theme" }
-  ],
-  "files": []
+  ]
 }

@@ -4,7 +4,12 @@ import { MockSynraClient, synraError } from '../src/index'
 describe('the error constructor', () => {
   it('carries what the type requires', () => {
     const error = synraError('timeout', 'too slow', { retryable: true, traceId: 't1' })
-    expect(error).toEqual({ code: 'timeout', message: 'too slow', retryable: true, traceId: 't1' })
+    expect(error).toEqual({
+      code: 'timeout',
+      message: 'too slow',
+      retryable: true,
+      traceId: 't1',
+    })
   })
 
   it('defaults to not retryable', () => {

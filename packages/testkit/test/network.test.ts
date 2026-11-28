@@ -54,7 +54,10 @@ describe('network', () => {
   })
 
   it('extracts a host from a URL for the capability check', async () => {
-    const synra = createMockClient({ capabilities: [], hostFeatures: ['network.fetch'] })
+    const synra = createMockClient({
+      capabilities: [],
+      hostFeatures: ['network.fetch'],
+    })
     const error = await expectCode(synra.network.fetch('https://a.b.c:8443/p?q=1'), 'capability_denied')
     expect(error.actions).toContainEqual({ kind: 'requestCapability', capability: 'network:fetch:a.b.c:GET' })
   })

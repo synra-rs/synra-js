@@ -42,7 +42,15 @@ it('checks actual serialized DTO presence across the domain modules', () => {
   expect(dtoOptionalityProblems(rust, mirror)).toEqual([])
 })
 
-it.each(['denied', 'requested', 'addedCapabilities', 'candidates', 'warnings', 'failures', 'leftovers'])('detects the real omitted collection %s being marked required', (field) => {
+it.each([
+  'denied',
+  'requested',
+  'addedCapabilities',
+  'candidates',
+  'warnings',
+  'failures',
+  'leftovers',
+])('detects the real omitted collection %s being marked required', (field) => {
   const changed = mirror.replace(`readonly ${field}?:`, `readonly ${field}:`)
   expect(changed).not.toBe(mirror)
   expect(dtoOptionalityProblems(rust, changed).some(problem => problem.includes(`.${field} `))).toBe(true)

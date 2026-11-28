@@ -60,13 +60,23 @@ describe('rustErrorCodes', () => {
   // The case two-regex camel-to-snake conversion gets wrong most often: a run of capitals followed by a word. `TLSHandshake`
   // has to become `tls_handshake`, not `t_l_s_handshake` and not `tlshandshake`.
   it('splits an acronym from the word after it', () => {
-    const source = ['pub enum ErrorCode {', '    TLSHandshake,', '    HTTPServerRefused,', '}'].join('\n')
+    const source = [
+      'pub enum ErrorCode {',
+      '    TLSHandshake,',
+      '    HTTPServerRefused,',
+      '}',
+    ].join('\n')
 
     expect(rustErrorCodes(source)).toEqual(['tls_handshake', 'http_server_refused'])
   })
 
   it('leaves digits attached, because that is how the variants are spelled', () => {
-    const source = ['pub enum ErrorCode {', '    Sha256Missing,', '    FrameTooLarge,', '}'].join('\n')
+    const source = [
+      'pub enum ErrorCode {',
+      '    Sha256Missing,',
+      '    FrameTooLarge,',
+      '}',
+    ].join('\n')
 
     expect(rustErrorCodes(source)).toEqual(['sha256_missing', 'frame_too_large'])
   })

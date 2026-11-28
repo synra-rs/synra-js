@@ -15,7 +15,12 @@ import { fromArgument, OrderError, publishOrder, readWorkspace, resumeFrom } fro
 
 /** A package, with the fields the ordering does not use filled in. */
 function pkg(name: string, dependsOn: string[] = [], published = true): PackageInfo {
-  return { name, directory: `packages/${name.replace('@synra/', '')}`, published, dependsOn }
+  return {
+    name,
+    directory: `packages/${name.replace('@synra/', '')}`,
+    published,
+    dependsOn,
+  }
 }
 
 /** Asserts that every package appears after the ones it depends on. */
@@ -38,7 +43,11 @@ function assertRespects(order: readonly string[], packages: readonly PackageInfo
 
 describe('publishOrder', () => {
   it('puts a dependency before the package that depends on it', () => {
-    const packages = [pkg('@synra/client', ['synra', '@synra/protocol']), pkg('synra'), pkg('@synra/protocol')]
+    const packages = [
+      pkg('@synra/client', ['synra', '@synra/protocol']),
+      pkg('synra'),
+      pkg('@synra/protocol'),
+    ]
 
     const order = publishOrder(packages)
 
@@ -50,7 +59,11 @@ describe('publishOrder', () => {
   it('is stable, so a rehearsal predicts the release', () => {
     // ★ Two packages with no relationship between them must not swap places between runs. A release rehearsal prints an
     // order; if that order differs from the one the real run produces, the rehearsal has told the operator nothing.
-    const packages = [pkg('@synra/b'), pkg('@synra/a'), pkg('@synra/c')]
+    const packages = [
+      pkg('@synra/b'),
+      pkg('@synra/a'),
+      pkg('@synra/c'),
+    ]
 
     expect(publishOrder(packages)).toEqual(publishOrder(packages))
     expect(publishOrder(packages)).toEqual(publishOrder([...packages].reverse()))
@@ -60,7 +73,10 @@ describe('publishOrder', () => {
     // ★ A cycle has no valid order, and both ways of producing one anyway are worse than stopping: picking a package first
     // publishes a version whose dependency is missing — the failure this script exists to prevent — and picking one at
     // random makes the order differ between runs.
-    const packages = [pkg('@synra/a', ['@synra/b']), pkg('@synra/b', ['@synra/a'])]
+    const packages = [
+      pkg('@synra/a', ['@synra/b']),
+      pkg('@synra/b', ['@synra/a']),
+    ]
 
     expect(() => publishOrder(packages)).toThrow(OrderError)
     try {
@@ -78,7 +94,10 @@ describe('publishOrder', () => {
     // `@synra/testkit` and asserted it was private, which is **false**. `25 §2.4` publishes testkit — it is the one package
     // with a runtime, and plugin authors install it as a `devDependency` — so the test was asserting a belief about this
     // project rather than a property of the ordering, and it failed the moment it read the real manifests.
-    const packages = [pkg('@synra/client'), pkg('@synra/internal-tools', ['@synra/client'], false)]
+    const packages = [
+      pkg('@synra/client'),
+      pkg('@synra/internal-tools', ['@synra/client'], false),
+    ]
 
     const order = publishOrder(packages)
 
@@ -89,7 +108,9 @@ describe('publishOrder', () => {
   it('ignores a dependency outside the workspace', () => {
     // `serde`-shaped: somebody else's package has its own release, and requiring it here would mean this script could never
     // be satisfied.
-    const packages = [pkg('@synra/a', ['some-other-package', 'node:fs'])]
+    const packages = [
+      pkg('@synra/a', ['some-other-package', 'node:fs']),
+    ]
 
     expect(publishOrder(packages)).toEqual(['@synra/a'])
   })
@@ -149,7 +170,11 @@ describe('resumeFrom', () => {
   // A private package never reaches the registry, so it cannot be a point a release resumes from — and it is the case a
   // name-based lookup would otherwise find in the workspace and accept.
   it('refuses a package that is in the workspace but private', () => {
-    const packages = [pkg('@synra/protocol'), pkg('@synra/private', [], false), pkg('@synra/client', ['@synra/protocol'])]
+    const packages = [
+      pkg('@synra/protocol'),
+      pkg('@synra/private', [], false),
+      pkg('@synra/client', ['@synra/protocol']),
+    ]
     const real = publishOrder(packages)
 
     expect(real).not.toContain('@synra/private')
@@ -169,7 +194,13 @@ describe('resumeFrom', () => {
 
 describe('fromArgument', () => {
   it('reads the name after the flag', () => {
-    expect(fromArgument(['node', 'publish.ts', '--publish', '--from', 'synra'])).toBe('synra')
+    expect(fromArgument([
+      'node',
+      'publish.ts',
+      '--publish',
+      '--from',
+      'synra',
+    ])).toBe('synra')
   })
 
   it('is undefined when the flag was not given, which means the whole order', () => {
@@ -182,6 +213,11 @@ describe('fromArgument', () => {
   })
 
   it('refuses a value that is another flag', () => {
-    expect(() => fromArgument(['node', 'publish.ts', '--from', '--publish'])).toThrow(OrderError)
+    expect(() => fromArgument([
+      'node',
+      'publish.ts',
+      '--from',
+      '--publish',
+    ])).toThrow(OrderError)
   })
 })

@@ -72,7 +72,10 @@ const utilities = [
 const synra = synraConfig()
 const uno = await createGenerator({
   ...synra,
-  presets: [presetWind4({ dark: 'class' }), ...(synra.presets ?? [])],
+  presets: [
+    presetWind4({ dark: 'class' }),
+    ...(synra.presets ?? []),
+  ],
 })
 
 describe('每个 token 都产出它承诺的工具类', () => {

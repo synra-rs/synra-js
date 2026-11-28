@@ -8,7 +8,9 @@ import { kernelCandidates } from './shapes/parsers'
 
 const rust = kernelCandidates(process.cwd(), process.env.SYNRA_CORE_ROOT).flatMap((root) => {
   try {
-    return [readFileSync(resolve(root, 'crates/synra-protocol/src/credentials.rs'), 'utf8')]
+    return [
+      readFileSync(resolve(root, 'crates/synra-protocol/src/credentials.rs'), 'utf8'),
+    ]
   }
   catch {
     return []
@@ -19,7 +21,13 @@ if (rust === undefined)
 const ts = readFileSync('packages/protocol/src/generated/credentials.ts', 'utf8')
 
 it('compares the actual required nullable maintenance records', () => {
-  for (const name of ['CredentialEnrollment', 'CredentialRecovery', 'CredentialSnapshot', 'CredentialCleanupReport', 'CredentialRepairReport'])
+  for (const name of [
+    'CredentialEnrollment',
+    'CredentialRecovery',
+    'CredentialSnapshot',
+    'CredentialCleanupReport',
+    'CredentialRepairReport',
+  ])
     expect(requiredRecordProblems(rust, ts, name)).toEqual([])
 })
 
