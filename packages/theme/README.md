@@ -58,4 +58,6 @@ const deviceId = ref('')
 
 HTML 中，可直接使用 `synra-button` 与 `data-variant`、`synra-input`、`synra-switch`、`synra-feedback` 或 `synra-pill` 与 `data-tone`。开关用原生复选框并指定 `role="switch"`，字段与开关都需要关联可见标签。用 `synra-section`、`synra-list`、`synra-row` 和 `synra-actions` 组织页面。
 
+`synra-list` 提供响应式横向内边距。容器已提供间距时，可叠加 `synra-list--flush`。元数据列表可叠加 `synra-list--inset` 增加纵向内边距。
+
 迁移中的页面可以在现有工具类样式后引入 `ui.css`。新页面只需 `ui.css`，亦可继续使用 `--synra-screen`、`--synra-surface`、`--synra-ink`、`--synra-ink-dim` 等语义变量。主色填充使用 `--synra-primary`，其上的文字使用 `--synra-on-primary`。

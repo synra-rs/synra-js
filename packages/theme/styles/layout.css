@@ -64,8 +64,17 @@
   display: grid;
   min-inline-size: 0;
   margin: 0;
-  padding: 0;
+  padding-block: 0;
+  padding-inline: clamp(0.75rem, 3vw, 1rem);
   list-style: none;
+}
+
+.synra-list--flush {
+  padding-inline: 0;
+}
+
+.synra-list--inset {
+  padding-block: 0.75rem;
 }
 
 .synra-row {
