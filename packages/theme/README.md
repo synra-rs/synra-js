@@ -2,6 +2,8 @@
 
 在页面入口引入一次 `@synra/theme/ui.css`。样式跟随系统明暗模式，支持高对比度、减少动态效果和触屏尺寸。原生按钮和表单控件可独立使用，Vue 项目也可以引入 `@synra/theme/vue`。Vue 入口使用应用已有的 Vue 3.5。
 
+嵌入宿主的页面可在 `<html>` 上设置 `data-theme="light"` 或 `data-theme="dark"`，让页面与宿主实际使用的外观一致。
+
 ```vue
 <script setup lang="ts">
 import type { UiDeviceOption } from '@synra/theme/vue'

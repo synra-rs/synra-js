@@ -3,19 +3,14 @@ import { describe, expect, it } from 'vitest'
 import { contrast } from './contrast'
 
 const source = readFileSync(new URL('../styles/palette.css', import.meta.url), 'utf8')
-const [light, dark] = [
-  ...source.matchAll(/html:root\s*\{([^}]+)\}/g),
-].map(rule =>
-  new Map([
-    ...String(rule[1]).matchAll(/--synra-([\w-]+):\s*(#[\da-f]{6});/g),
-  ].map(match => [
-    String(match[1]),
-    String(match[2]),
-  ])),
-)
+const pairs = [
+  ...source.matchAll(/--synra-([\w-]+): var\(--synra-when-light, (#[\da-f]{6})\) var\(--synra-when-dark, (#[\da-f]{6})\);/g),
+]
+const light = new Map(pairs.map(([, role = '', color = '']) => [role, color]))
+const dark = new Map(pairs.map(([, role = '', , color = '']) => [role, color]))
 
-function swatch(palette: Map<string, string> | undefined, key: string): string {
-  const value = palette?.get(key)
+function swatch(palette: Map<string, string>, key: string): string {
+  const value = palette.get(key)
   if (value === undefined) {
     throw new Error(`No color declared for --synra-${key}`)
   }

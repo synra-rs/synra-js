@@ -1,22 +1,25 @@
 /* Synra's connection surfaces use a subtle violet tint in both system appearances. */
 html:root {
   color-scheme: light dark;
-  --synra-screen: #f5f4f8;
-  --synra-surface: #ffffff;
-  --synra-raised: #edeaf3;
-  --synra-line: #dad6e1;
-  --synra-line-strong: #797284;
-  --synra-ink: #211b2d;
-  --synra-ink-dim: #5e576b;
-  --synra-primary: #5e43c4;
-  --synra-primary-ink: #5136ab;
-  --synra-primary-deep: #4a33a4;
-  --synra-on-primary: #ffffff;
-  --synra-selection: #e9e1fa;
-  --synra-ok: #226548;
-  --synra-warn: #83510a;
-  --synra-danger: #a12b3e;
-  --synra-offline: #625a70;
+  /* `initial` selects the var() fallback. The other branch contributes whitespace. */
+  --synra-when-light: initial;
+  --synra-when-dark: ;
+  --synra-screen: var(--synra-when-light, #f5f4f8) var(--synra-when-dark, #121018);
+  --synra-surface: var(--synra-when-light, #ffffff) var(--synra-when-dark, #1c1825);
+  --synra-raised: var(--synra-when-light, #edeaf3) var(--synra-when-dark, #272233);
+  --synra-line: var(--synra-when-light, #dad6e1) var(--synra-when-dark, #40394e);
+  --synra-line-strong: var(--synra-when-light, #797284) var(--synra-when-dark, #827894);
+  --synra-ink: var(--synra-when-light, #211b2d) var(--synra-when-dark, #f3eef8);
+  --synra-ink-dim: var(--synra-when-light, #5e576b) var(--synra-when-dark, #bcb3ca);
+  --synra-primary: var(--synra-when-light, #5e43c4) var(--synra-when-dark, #b8a5ff);
+  --synra-primary-ink: var(--synra-when-light, #5136ab) var(--synra-when-dark, #c7b7ff);
+  --synra-primary-deep: var(--synra-when-light, #4a33a4) var(--synra-when-dark, #a48ce8);
+  --synra-on-primary: var(--synra-when-light, #ffffff) var(--synra-when-dark, #21133a);
+  --synra-selection: var(--synra-when-light, #e9e1fa) var(--synra-when-dark, #36284f);
+  --synra-ok: var(--synra-when-light, #226548) var(--synra-when-dark, #82cba6);
+  --synra-warn: var(--synra-when-light, #83510a) var(--synra-when-dark, #ebba73);
+  --synra-danger: var(--synra-when-light, #a12b3e) var(--synra-when-dark, #ff9aa7);
+  --synra-offline: var(--synra-when-light, #625a70) var(--synra-when-dark, #bcb3ca);
   --synra-control-height: 2rem;
   --synra-font-sans: system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
   --synra-font-mono: ui-monospace, "Cascadia Mono", SFMono-Regular, Consolas, monospace;
@@ -34,23 +37,21 @@ html:root {
 
 @media (prefers-color-scheme: dark) {
   html:root {
-    --synra-screen: #121018;
-    --synra-surface: #1c1825;
-    --synra-raised: #272233;
-    --synra-line: #40394e;
-    --synra-line-strong: #827894;
-    --synra-ink: #f3eef8;
-    --synra-ink-dim: #bcb3ca;
-    --synra-primary: #b8a5ff;
-    --synra-primary-ink: #c7b7ff;
-    --synra-primary-deep: #a48ce8;
-    --synra-on-primary: #21133a;
-    --synra-selection: #36284f;
-    --synra-ok: #82cba6;
-    --synra-warn: #ebba73;
-    --synra-danger: #ff9aa7;
-    --synra-offline: #bcb3ca;
+    --synra-when-light: ;
+    --synra-when-dark: initial;
   }
+}
+
+html:root[data-theme="light"] {
+  color-scheme: light;
+  --synra-when-light: initial;
+  --synra-when-dark: ;
+}
+
+html:root[data-theme="dark"] {
+  color-scheme: dark;
+  --synra-when-light: ;
+  --synra-when-dark: initial;
 }
 
 @media (pointer: coarse) {

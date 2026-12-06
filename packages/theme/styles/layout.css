@@ -98,12 +98,14 @@
 
 .synra-device-picker {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.375rem;
   min-inline-size: 0;
 }
 
 .synra-device-picker__label {
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .synra-device-picker__controls {
