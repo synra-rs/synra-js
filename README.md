@@ -13,7 +13,7 @@ Synra 的 JavaScript / TypeScript 库，连接插件页面与宿主，也为应�
 | `@synra/protocol` | 与 Rust 对齐的协议、IPC 数据和错误类型 | 否 |
 | `synra` | 客户端与协议类型的汇总入口 | 否 |
 | `@synra/testkit` | 页面开发与单元测试使用的模拟客户端 | 是 |
-| `@synra/theme` | 设计 token，以及 CSS、UnoCSS、Ant Design Vue 和 VitePress 适配器 | 是 |
+| [`@synra/theme`](packages/theme/README.md) | 设计 token、原生控件样式、Vue 组件和主题适配器 | 是 |
 
 类型声明不会提供真实宿主连接。独立浏览器预览可使用 testkit；真实设备、授权与平台效果需要在 Synra 宿主中验证。
 

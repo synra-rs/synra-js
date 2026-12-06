@@ -28,6 +28,7 @@ export function checkTheme(context: ShapeContext): void {
     const externalLayers = [
       { dependency: 'unocss', directory: 'src/unocss', consumer: './unocss' },
       { dependency: 'ant-design-vue', directory: 'src/antd', consumer: './antd' },
+      { dependency: 'vue', directory: 'src/vue', consumer: './vue' },
     ] as const
 
     // 入口的声明里不该出现任何一个这样的依赖。查 `dist` 是因为发布出去的就是它；没构建时跳过并说明。
@@ -82,7 +83,7 @@ export function checkTheme(context: ShapeContext): void {
       }
     }
 
-    evidence.push('theme: 包根零依赖，两个 optional peer（unocss / ant-design-vue）各自只在它那一层')
+    evidence.push('theme: 包根零依赖，optional peer（unocss / ant-design-vue / vue）各自只在它那一层')
   }
 }
 

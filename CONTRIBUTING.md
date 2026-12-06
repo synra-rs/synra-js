@@ -27,8 +27,9 @@ client、protocol 和 synra 只发布类型声明。
 
 ## 主题
 
-`@synra/theme` 的根入口提供 token，适配器位于 `./antd`、`./css`、
-`./unocss` 与 `./vitepress`。只在需要对应适配器时引入其外部依赖。
+`@synra/theme` 的根入口提供 token，`./ui.css` 提供原生元素样式，`./vue`
+提供使用同一套样式的 Vue 组件。适配器位于 `./antd`、`./css`、`./unocss` 与
+`./vitepress`。只在需要对应组件或适配器时引入其外部依赖。
 保持应用、独立页面和文档的主题语义一致。
 
 ## 联调与版本

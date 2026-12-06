@@ -2,7 +2,7 @@
   "name": "@synra/theme",
   "type": "module",
   "version": "0.0.13",
-  "description": "The Synra design tokens, and the adapters that carry them into UnoCSS, ant-design-vue, VitePress and plain CSS.",
+  "description": "Synra design tokens, native control styles, Vue components and theme adapters.",
   "author": "imba97",
   "license": "MIT",
   "homepage": "https://github.com/synra-rs/synra-js#readme",
@@ -14,7 +14,7 @@
   "bugs": {
     "url": "https://github.com/synra-rs/synra-js/issues"
   },
-  "sideEffects": false,
+  "sideEffects": ["**/*.css"],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -28,6 +28,7 @@
       "types": "./dist/css.d.ts",
       "import": "./dist/css.js"
     },
+    "./ui.css": "./styles/ui.css",
     "./unocss": {
       "types": "./dist/unocss/index.d.ts",
       "import": "./dist/unocss/index.js"
@@ -36,6 +37,10 @@
       "types": "./dist/vitepress/index.d.ts",
       "import": "./dist/vitepress/index.js"
     },
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "import": "./dist/vue/index.js"
+    },
     "./package.json": "./package.json"
   },
   "main": "./dist/index.js",
@@ -43,7 +48,8 @@
   "types": "./dist/index.d.ts",
   "files": [
     "!dist/.tsbuildinfo",
-    "dist"
+    "dist",
+    "styles"
   ],
   "engines": {
     "node": ">=20.19"
@@ -58,7 +64,8 @@
   },
   "peerDependencies": {
     "ant-design-vue": "^4.0.0",
-    "unocss": "^66.11.0"
+    "unocss": "^66.11.0",
+    "vue": "^3.5.0"
   },
   "peerDependenciesMeta": {
     "ant-design-vue": {
@@ -66,12 +73,16 @@
     },
     "unocss": {
       "optional": true
+    },
+    "vue": {
+      "optional": true
     }
   },
   "devDependencies": {
     "ant-design-vue": "4.2.6",
     "typescript": "^7.0.2",
     "unocss": "^66.13.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "vue": "3.5.46"
   }
 }

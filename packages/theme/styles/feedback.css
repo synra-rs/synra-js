@@ -1,0 +1,48 @@
+.synra-feedback,
+.synra-pill {
+  --synra-feedback-color: var(--synra-ink-dim);
+
+  max-inline-size: 100%;
+  background: var(--synra-raised);
+  color: var(--synra-feedback-color);
+  overflow-wrap: anywhere;
+}
+
+:is(.synra-feedback, .synra-pill)[data-tone="success"] {
+  --synra-feedback-color: var(--synra-ok);
+}
+
+:is(.synra-feedback, .synra-pill)[data-tone="warning"] {
+  --synra-feedback-color: var(--synra-warn);
+}
+
+:is(.synra-feedback, .synra-pill)[data-tone="error"] {
+  --synra-feedback-color: var(--synra-danger);
+}
+
+.synra-feedback {
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border-inline-start: 0.1875rem solid var(--synra-feedback-color);
+  border-radius: var(--synra-radius-control);
+}
+
+.synra-pill {
+  display: inline-block;
+  padding: 0.1875rem 0.5625rem;
+  border: 1px solid var(--synra-line);
+  border-radius: var(--synra-radius-pill);
+  font-size: var(--synra-font-caption);
+  font-weight: 600;
+}
+
+.synra-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}

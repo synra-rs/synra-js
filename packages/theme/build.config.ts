@@ -6,4 +6,5 @@ export default defineRuntimeBuild([
   './src/css.ts',
   './src/unocss/index.ts',
   './src/vitepress/index.ts',
+  './src/vue/index.ts',
 ])

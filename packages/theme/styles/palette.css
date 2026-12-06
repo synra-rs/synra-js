@@ -1,0 +1,105 @@
+/* Synra's connection surfaces use a subtle violet tint in both system appearances. */
+html:root {
+  color-scheme: light dark;
+  --synra-screen: #f5f4f8;
+  --synra-surface: #ffffff;
+  --synra-raised: #edeaf3;
+  --synra-line: #dad6e1;
+  --synra-line-strong: #797284;
+  --synra-ink: #211b2d;
+  --synra-ink-dim: #5e576b;
+  --synra-primary: #5e43c4;
+  --synra-primary-ink: #5136ab;
+  --synra-primary-deep: #4a33a4;
+  --synra-on-primary: #ffffff;
+  --synra-selection: #e9e1fa;
+  --synra-ok: #226548;
+  --synra-warn: #83510a;
+  --synra-danger: #a12b3e;
+  --synra-offline: #625a70;
+  --synra-control-height: 2rem;
+  --synra-font-sans: system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --synra-font-mono: ui-monospace, "Cascadia Mono", SFMono-Regular, Consolas, monospace;
+  --synra-font-body: 0.9375rem;
+  --synra-font-caption: 0.8125rem;
+  --synra-font-heading: 1.125rem;
+  --synra-font-title: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem);
+  --synra-radius-control: 0.5rem;
+  --synra-radius-surface: 0.875rem;
+  --synra-radius-pill: 999px;
+  --synra-glass-base: var(--synra-surface);
+  --synra-glass: var(--synra-glass-base);
+  --synra-focus-ring: 0 0 0 2px var(--synra-primary);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:root {
+    --synra-screen: #121018;
+    --synra-surface: #1c1825;
+    --synra-raised: #272233;
+    --synra-line: #40394e;
+    --synra-line-strong: #827894;
+    --synra-ink: #f3eef8;
+    --synra-ink-dim: #bcb3ca;
+    --synra-primary: #b8a5ff;
+    --synra-primary-ink: #c7b7ff;
+    --synra-primary-deep: #a48ce8;
+    --synra-on-primary: #21133a;
+    --synra-selection: #36284f;
+    --synra-ok: #82cba6;
+    --synra-warn: #ebba73;
+    --synra-danger: #ff9aa7;
+    --synra-offline: #bcb3ca;
+  }
+}
+
+@media (pointer: coarse) {
+  html:root {
+    --synra-control-height: 2.75rem;
+    --synra-font-body: 1.0625rem;
+  }
+}
+
+@media (prefers-contrast: more) {
+  html:root {
+    --synra-ink-dim: var(--synra-ink);
+    --synra-line: var(--synra-line-strong);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html:root,
+html:root body {
+  background: var(--synra-screen);
+  color: var(--synra-ink);
+}
+
+html:root body {
+  margin: 0;
+  font: var(--synra-font-body)/1.5 var(--synra-font-sans);
+}
+
+:where(a) {
+  color: var(--synra-primary-ink);
+}
+
+:where(button, input, select, textarea) {
+  font: inherit;
+}
+
+:where(:focus-visible) {
+  outline: 2px solid var(--synra-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
